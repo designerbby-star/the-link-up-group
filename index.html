@@ -5,85 +5,155 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080808">
-  <title>The Link Up Group</title>
+  <title>THE LINK UP GROUP | Member Portal</title>
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<div class="app">
+<div class="auth-container">
 
-  <aside class="sidebar">
-    <div class="logo">THE LINK UP</div>
+  <!-- BRAND LOGO -->
+  <header class="brand">
+    <div class="brand-logo">LUG</div>
+    <h1>THE LINK UP GROUP</h1>
+    <p>UMOJA WETU, NGUVU YETU.</p>
+    <span>MEMBER DIGITAL PORTAL</span>
+  </header>
 
-    <nav class="menu">
-      <a href="#" class="active">🏠 Dashboard</a>
-      <a href="#">💳 Transactions</a>
-      <a href="#">👥 Members</a>
-      <a href="#">💰 M-Koba</a>
-      <a href="#">📊 Shares</a>
-      <a href="#">📑 Reports</a>
-      <a href="#">⚙️ Settings</a>
-    </nav>
-  </aside>
+  <!-- LOGIN -->
+  <section class="auth-card" id="loginSection">
 
-  <main class="main">
+    <h2>Welcome Back</h2>
+    <p class="subtitle">Ingia kwenye akaunti yako</p>
 
-    <header class="topbar">
-      <h2>Dashboard</h2>
-      <div class="profile">👤 Member Account</div>
-    </header>
+    <form id="loginForm">
 
-    <section class="balance-card">
-      <small>THE LINK UP GROUP</small>
-      <p>M-Koba Balance</p>
-      <h1>TZS 0.00</h1>
-      <small>Group funds only</small>
-    </section>
+      <label for="memberID">MEMBER ID</label>
+      <input
+        type="text"
+        id="memberID"
+        placeholder="Enter your Member ID"
+        required
+      >
 
-    <section class="stats">
+      <label for="loginPassword">PASSWORD</label>
+      <input
+        type="password"
+        id="loginPassword"
+        placeholder="Enter your password"
+        required
+      >
 
-      <div class="stat-card">
-        <p>Total Members</p>
-        <h3>0</h3>
-      </div>
+      <button type="submit" class="primary-btn">
+        LOGIN
+      </button>
 
-      <div class="stat-card">
-        <p>Total Shares</p>
-        <h3>TZS 0.00</h3>
-      </div>
+    </form>
 
-      <div class="stat-card">
-        <p>Total Income</p>
-        <h3>TZS 0.00</h3>
-      </div>
+    <a href="#" id="forgotPassword">Forgot Password?</a>
 
-      <div class="stat-card">
-        <p>Total Expenses</p>
-        <h3>TZS 0.00</h3>
-      </div>
+    <div class="auth-switch">
+      New member?
+      <button type="button" id="showRegister">
+        Register Here
+      </button>
+    </div>
 
-    </section>
+  </section>
 
-    <section class="section">
-      <h3>Recent Transactions</h3>
-      <p>Hakuna miamala kwa sasa.</p>
-    </section>
+  <!-- REGISTRATION -->
+  <section class="auth-card" id="registerSection" hidden>
 
-  </main>
+    <h2>Member Registration</h2>
+    <p class="subtitle">
+      Jaza taarifa zako kuomba uanachama
+    </p>
+
+    <form id="registerForm">
+
+      <label>FULL NAME</label>
+      <input type="text" id="fullName"
+        placeholder="Majina yako kamili" required>
+
+      <label>PHONE NUMBER</label>
+      <input type="tel" id="phone"
+        placeholder="Mfano: 07XXXXXXXX" required>
+
+      <label>EMAIL ADDRESS</label>
+      <input type="email" id="email"
+        placeholder="Email address" required>
+
+      <label>GENDER</label>
+      <select id="gender" required>
+        <option value="">Chagua jinsia</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+      </select>
+
+      <label>CREATE PASSWORD</label>
+      <input type="password" id="registerPassword"
+        placeholder="Create password" minlength="8" required>
+
+      <label>CONFIRM PASSWORD</label>
+      <input type="password" id="confirmPassword"
+        placeholder="Confirm password" minlength="8" required>
+
+      <button type="submit" class="primary-btn">
+        SUBMIT REGISTRATION
+      </button>
+
+    </form>
+
+    <p class="registration-note">
+      Member ID yako itatolewa na kiongozi baada ya
+      maombi yako kuhakikiwa na kuidhinishwa.
+    </p>
+
+    <div class="auth-switch">
+      Already registered?
+      <button type="button" id="showLogin">
+        Login Here
+      </button>
+    </div>
+
+  </section>
+
+  <!-- MISSION & VISION -->
+  <section class="purpose-section">
+
+    <div class="purpose-card">
+      <h3>OUR MISSION</h3>
+      <p>
+        Kuimarisha umoja, mshikamano na maendeleo
+        ya wanachama kupitia ushirikiano, uwazi
+        na uwajibikaji.
+      </p>
+    </div>
+
+    <div class="purpose-card">
+      <h3>OUR VISION</h3>
+      <p>
+        Kuwa kikundi imara kinachowawezesha wanachama
+        kupata fursa na maendeleo endelevu.
+      </p>
+    </div>
+
+  </section>
+
+  <footer>
+    <p>THE LINK UP GROUP</p>
+    <span>DODOMA MAKULU</span>
+    <small>© 2026 All Rights Reserved</small>
+  </footer>
 
 </div>
 
-<!-- Firebase SDK -->
+<!-- FIREBASE SDK -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
-<!-- Main App -->
 <script src="app.js"></script>
 
 </body>
 </html>
-
