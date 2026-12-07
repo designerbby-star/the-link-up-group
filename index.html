@@ -1,156 +1,294 @@
+
 <!DOCTYPE html>
 <html lang="sw">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080808">
-  <title>THE LINK UP GROUP | Member Portal</title>
-  <link rel="stylesheet" href="./style.css?v=2">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b12">
+
+<title>THE LINK UP GROUP</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<div class="auth-container">
+<!-- LOGIN SCREEN -->
+<section class="auth-container" id="loginScreen">
 
-  <!-- BRAND LOGO -->
-  <header class="brand">
-    <div class="brand-logo">LUG</div>
-    <h1>THE LINK UP GROUP</h1>
-    <p>UMOJA WETU, NGUVU YETU.</p>
-    <span>MEMBER DIGITAL PORTAL</span>
-  </header>
+  <div class="auth-box">
 
-  <!-- LOGIN -->
-  <section class="auth-card" id="loginSection">
+    <header class="brand">
+      <div class="brand-logo">LUG</div>
+      <h1>THE LINK UP <span>GROUP</span></h1>
+      <p>Unity • Transparency • Development</p>
+    </header>
 
-    <h2>Welcome Back</h2>
-    <p class="subtitle">Ingia kwenye akaunti yako</p>
+    <h2 class="auth-title">Welcome Back!</h2>
+    <p class="auth-subtitle">Ingia kwenye akaunti yako ya LUG</p>
 
     <form id="loginForm">
 
-      <label for="memberID">MEMBER ID</label>
-      <input
-        type="text"
-        id="memberID"
-        placeholder="Enter your Member ID"
-        required
-      >
+      <div class="input-group">
+        <label>MEMBER ID</label>
+        <input type="text" id="memberID" placeholder="Ingiza Member ID" required>
+      </div>
 
-      <label for="loginPassword">PASSWORD</label>
-      <input
-        type="password"
-        id="loginPassword"
-        placeholder="Enter your password"
-        required
-      >
+      <div class="input-group">
+        <label>PASSWORD</label>
+        <input type="password" id="loginPassword" placeholder="Ingiza password" required>
+      </div>
 
       <button type="submit" class="primary-btn">
-        LOGIN
+        LOGIN →
       </button>
 
     </form>
 
-    <a href="#" id="forgotPassword">Forgot Password?</a>
-
-    <div class="auth-switch">
-      New member?
-      <button type="button" id="showRegister">
-        Register Here
-      </button>
-    </div>
-
-  </section>
-
-  <!-- REGISTRATION -->
-  <section class="auth-card" id="registerSection" hidden>
-
-    <h2>Member Registration</h2>
-    <p class="subtitle">
-      Jaza taarifa zako kuomba uanachama
+    <p style="text-align:center;margin-top:22px;font-size:13px;color:#9ba8ba">
+      Huna akaunti?
+      <a href="#" id="showRegister" class="gold-text">Jisajili hapa</a>
     </p>
+
+  </div>
+</section>
+
+
+<!-- REGISTRATION SCREEN -->
+<section class="auth-container" id="registerScreen" style="display:none">
+
+  <div class="auth-box">
+
+    <header class="brand">
+      <div class="brand-logo">LUG</div>
+      <h1>THE LINK UP <span>GROUP</span></h1>
+      <p>New Member Registration</p>
+    </header>
+
+    <h2 class="auth-title">Create Account</h2>
+    <p class="auth-subtitle">Jaza taarifa zako kwa usahihi</p>
 
     <form id="registerForm">
 
-      <label>FULL NAME</label>
-      <input type="text" id="fullName"
-        placeholder="Majina yako kamili" required>
+      <div class="input-group">
+        <label>FULL NAME</label>
+        <input type="text" id="regName" placeholder="Majina yako kamili" required>
+      </div>
 
-      <label>PHONE NUMBER</label>
-      <input type="tel" id="phone"
-        placeholder="Mfano: 07XXXXXXXX" required>
+      <div class="input-group">
+        <label>PHONE NUMBER</label>
+        <input type="tel" id="regPhone" placeholder="07XXXXXXXX" required>
+      </div>
 
-      <label>EMAIL ADDRESS</label>
-      <input type="email" id="email"
-        placeholder="Email address" required>
+      <div class="input-group">
+        <label>EMAIL ADDRESS</label>
+        <input type="email" id="regEmail" placeholder="Email yako" required>
+      </div>
 
-      <label>GENDER</label>
-      <select id="gender" required>
-        <option value="">Chagua jinsia</option>
-        <option value="Male">Male</option>
-        <option value="Female">Female</option>
-      </select>
+      <div class="input-group">
+        <label>GENDER</label>
+        <select id="regGender" required>
+          <option value="">Chagua jinsia</option>
+          <option value="Male">Me</option>
+          <option value="Female">Ke</option>
+        </select>
+      </div>
 
-      <label>CREATE PASSWORD</label>
-      <input type="password" id="registerPassword"
-        placeholder="Create password" minlength="8" required>
-
-      <label>CONFIRM PASSWORD</label>
-      <input type="password" id="confirmPassword"
-        placeholder="Confirm password" minlength="8" required>
+      <div class="input-group">
+        <label>PASSWORD</label>
+        <input type="password" id="regPassword" placeholder="Tengeneza password" required>
+      </div>
 
       <button type="submit" class="primary-btn">
-        SUBMIT REGISTRATION
+        SUBMIT REGISTRATION →
       </button>
 
     </form>
 
-    <p class="registration-note">
-      Member ID yako itatolewa na kiongozi baada ya
-      maombi yako kuhakikiwa na kuidhinishwa.
+    <p style="text-align:center;margin-top:22px;font-size:13px;color:#9ba8ba">
+      Una akaunti?
+      <a href="#" id="showLogin" class="gold-text">Login hapa</a>
     </p>
 
-    <div class="auth-switch">
-      Already registered?
-      <button type="button" id="showLogin">
-        Login Here
-      </button>
+  </div>
+</section>
+
+
+<!-- MAIN APPLICATION -->
+<div id="mainApp" style="display:none">
+
+  <!-- TOP HEADER -->
+  <header class="app-header">
+
+    <div class="app-brand">
+      <div class="brand-logo small-logo">LUG</div>
+      <div>
+        <h2>THE LINK UP <span class="gold-text">GROUP</span></h2>
+        <small>Member Portal</small>
+      </div>
     </div>
 
-  </section>
+    <button class="profile-button" id="profileButton">
+      <span>👤</span>
+    </button>
 
-  <!-- MISSION & VISION -->
-  <section class="purpose-section">
+  </header>
 
-    <div class="purpose-card">
-      <h3>OUR MISSION</h3>
-      <p>
-        Kuimarisha umoja, mshikamano na maendeleo
-        ya wanachama kupitia ushirikiano, uwazi
-        na uwajibikaji.
-      </p>
+
+  <!-- MAIN CONTENT -->
+  <main class="dashboard-content">
+
+    <div class="welcome-section">
+      <div>
+        <p class="muted-text">Karibu tena,</p>
+        <h2 id="welcomeName">Member</h2>
+      </div>
+      <span class="status-badge">● ACTIVE</span>
     </div>
 
-    <div class="purpose-card">
-      <h3>OUR VISION</h3>
-      <p>
-        Kuwa kikundi imara kinachowawezesha wanachama
-        kupata fursa na maendeleo endelevu.
-      </p>
-    </div>
 
-  </section>
+    <!-- BALANCE CARD -->
+    <section class="balance-card">
 
-  <footer>
-    <p>THE LINK UP GROUP</p>
-    <span>DODOMA MAKULU</span>
-    <small>© 2026 All Rights Reserved</small>
-  </footer>
+      <div class="balance-top">
+        <span>GROUP ACCOUNT BALANCE</span>
+        <span>◉</span>
+      </div>
+
+      <h1 id="groupBalance">TZS 0.00</h1>
+
+      <p>Fedha halisi za kikundi</p>
+
+      <div class="balance-footer">
+        <span>THE LINK UP GROUP</span>
+        <span>SECURE ACCOUNT</span>
+      </div>
+
+    </section>
+
+
+    <!-- FINANCIAL STATISTICS -->
+    <section class="stats-grid">
+
+      <div class="stat-card">
+        <span class="stat-icon">💰</span>
+        <p>Total Shares</p>
+        <h3 id="totalShares">TZS 0.00</h3>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-icon">📥</span>
+        <p>Total Contributions</p>
+        <h3 id="totalContributions">TZS 0.00</h3>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-icon">📤</span>
+        <p>Total Expenses</p>
+        <h3 id="totalExpenses">TZS 0.00</h3>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-icon">👥</span>
+        <p>Members</p>
+        <h3 id="totalMembers">0</h3>
+      </div>
+
+    </section>
+
+
+    <!-- QUICK SERVICES -->
+    <section class="services-section">
+
+      <div class="section-heading">
+        <h3>Financial Services</h3>
+        <span>View all</span>
+      </div>
+
+      <div class="services-grid">
+
+        <button class="service-item">
+          <span>💳</span>
+          <p>Contributions</p>
+        </button>
+
+        <button class="service-item">
+          <span>💰</span>
+          <p>My Shares</p>
+        </button>
+
+        <button class="service-item">
+          <span>🤝</span>
+          <p>Loans</p>
+        </button>
+
+        <button class="service-item">
+          <span>📊</span>
+          <p>Reports</p>
+        </button>
+
+        <button class="service-item">
+          <span>👥</span>
+          <p>Members</p>
+        </button>
+
+        <button class="service-item">
+          <span>📜</span>
+          <p>Transactions</p>
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- RECENT TRANSACTIONS -->
+    <section class="transactions-section">
+
+      <div class="section-heading">
+        <h3>Recent Transactions</h3>
+        <span>See all</span>
+      </div>
+
+      <div id="recentTransactions">
+        <p class="muted-text">Hakuna miamala ya kuonyesha kwa sasa.</p>
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+
+    <button class="nav-item active">
+      <span>⌂</span>
+      <small>Home</small>
+    </button>
+
+    <button class="nav-item">
+      <span>💳</span>
+      <small>Finance</small>
+    </button>
+
+    <button class="nav-item">
+      <span>📊</span>
+      <small>Reports</small>
+    </button>
+
+    <button class="nav-item">
+      <span>👤</span>
+      <small>Profile</small>
+    </button>
+
+  </nav>
 
 </div>
 
-<!-- FIREBASE SDK -->
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="app.js"></script>
 
 </body>
