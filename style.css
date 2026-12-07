@@ -560,3 +560,140 @@ button {
     padding: 18px;
   }
 }
+
+/* =================================
+   LUG ADAPTIVE DEVICE INTERFACE
+================================= */
+
+/* DESKTOP */
+@media (min-width: 1024px) {
+
+  .dashboard-content {
+    max-width: 1450px;
+    padding: 35px 45px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .balance-card {
+    min-height: 230px;
+    padding: 35px;
+  }
+
+  .bottom-nav {
+    display: none;
+  }
+
+  #mainApp {
+    padding-bottom: 40px;
+  }
+
+  .app-header {
+    padding: 0 45px;
+  }
+}
+
+/* TABLET */
+@media (min-width: 600px) and (max-width: 1023px) {
+
+  .dashboard-content {
+    padding: 28px 25px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .bottom-nav {
+    min-height: 78px;
+  }
+
+  .balance-card {
+    padding: 28px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 599px) {
+
+  .app-header {
+    height: 72px;
+    padding: 0 16px;
+  }
+
+  .dashboard-content {
+    padding: 22px 15px;
+  }
+
+  .welcome-section h2 {
+    font-size: 19px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .stat-card {
+    min-width: 0;
+    padding: 15px 11px;
+  }
+
+  .stat-card h3 {
+    font-size: 12px;
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .service-item {
+    min-width: 0;
+    min-height: 95px;
+  }
+
+  .service-item p {
+    font-size: 9px;
+  }
+
+  .auth-box {
+    max-width: 100%;
+  }
+
+  .bottom-nav {
+    display: flex;
+  }
+}
+
+/* SMALL PHONES */
+@media (max-width: 360px) {
+
+  .brand h1 {
+    font-size: 19px;
+  }
+
+  .balance-card h1 {
+    font-size: 23px;
+  }
+
+  .services-grid {
+    gap: 7px;
+  }
+
+  .service-item span {
+    font-size: 21px;
+  }
+}
