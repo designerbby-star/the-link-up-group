@@ -335,3 +335,42 @@ auth.onAuthStateChanged(async user => {
 
 console.log("THE LINK UP GROUP");
 console.log("Firebase initialized successfully.");
+
+/* =================================
+   LUG DEVICE DETECTION SYSTEM
+================================= */
+
+function detectDevice() {
+
+  const width = window.innerWidth;
+
+  let device = "desktop";
+
+  if (width < 600) {
+    device = "mobile";
+  } else if (width < 1024) {
+    device = "tablet";
+  }
+
+  document.documentElement.setAttribute(
+    "data-device",
+    device
+  );
+
+  document.documentElement.setAttribute(
+    "data-screen-width",
+    width
+  );
+
+  console.log("LUG DEVICE:", device);
+  console.log("SCREEN WIDTH:", width);
+}
+
+// Detect device on startup
+detectDevice();
+
+// Detect changes when screen is resized
+window.addEventListener("resize", detectDevice);
+
+// Detect orientation changes
+window.addEventListener("orientationchange", detectDevice);
