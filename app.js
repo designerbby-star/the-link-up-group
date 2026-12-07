@@ -1,4 +1,3 @@
-
 /* ==================================
    THE LINK UP GROUP
    FIREBASE CONNECTION
