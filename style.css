@@ -3,13 +3,14 @@
 
 :root {
   --blue: #1261c9;
-  --blue-light: #2678e8;
+  --blue2: #287ef0;
   --black: #080b12;
   --surface: #111722;
-  --surface-light: #192333;
+  --surface2: #192333;
   --gold: #d6ad45;
   --white: #ffffff;
   --muted: #9ba8ba;
+  --border: rgba(255,255,255,0.08);
 }
 
 * {
@@ -23,10 +24,9 @@ body {
   background: var(--black);
   color: var(--white);
   min-height: 100vh;
-  -webkit-font-smoothing: antialiased;
 }
 
-button, input {
+button, input, select {
   font-family: inherit;
 }
 
@@ -35,28 +35,30 @@ button {
   border: none;
 }
 
+/* AUTH SCREENS */
+
 .auth-container {
   min-height: 100vh;
   width: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 25px 16px;
+  padding: 25px 15px;
   background:
-    radial-gradient(circle at 20% 10%, #1261c933, transparent 40%),
-    radial-gradient(circle at 90% 90%, #d6ad4518, transparent 35%),
+    radial-gradient(circle at top left, #1261c944, transparent 40%),
+    radial-gradient(circle at bottom right, #d6ad4520, transparent 35%),
     var(--black);
+  animation: fadeIn .6s ease;
 }
 
 .auth-box {
   width: 100%;
   max-width: 440px;
+  padding: 35px 28px;
   background: var(--surface);
-  border: 1px solid #ffffff12;
+  border: 1px solid var(--border);
   border-radius: 25px;
-  padding: 35px 27px;
   box-shadow: 0 25px 70px #00000070;
-  animation: appear 0.7s ease;
 }
 
 .brand {
@@ -65,22 +67,22 @@ button {
 }
 
 .brand-logo {
-  width: 76px;
-  height: 76px;
-  margin: 0 auto 17px;
+  width: 78px;
+  height: 78px;
   display: flex;
-  justify-content: center;
   align-items: center;
-  border-radius: 22px;
-  background: linear-gradient(135deg, var(--blue), #082d65);
+  justify-content: center;
+  margin: 0 auto 17px;
+  border-radius: 23px;
+  background: linear-gradient(135deg, var(--blue2), #082c64);
   color: var(--gold);
-  font-size: 25px;
+  font-size: 26px;
   font-weight: 900;
   box-shadow: 0 8px 30px #1261c955;
 }
 
 .brand h1 {
-  font-size: 24px;
+  font-size: 23px;
   font-weight: 900;
   letter-spacing: -1px;
 }
@@ -90,14 +92,13 @@ button {
 }
 
 .brand p {
+  margin-top: 9px;
   color: var(--muted);
   font-size: 12px;
-  margin-top: 9px;
-  line-height: 1.6;
 }
 
 .auth-title {
-  font-size: 22px;
+  font-size: 23px;
   font-weight: 800;
   margin-bottom: 8px;
 }
@@ -108,56 +109,394 @@ button {
   margin-bottom: 25px;
 }
 
+/* INPUTS */
+
 .input-group {
   margin-bottom: 19px;
 }
 
 .input-group label {
   display: block;
+  margin-bottom: 9px;
   font-size: 12px;
   font-weight: 700;
-  margin-bottom: 9px;
-  color: #d9e1ed;
+  color: #dbe3ef;
 }
 
-.input-group input {
+.input-group input,
+.input-group select {
   width: 100%;
   height: 53px;
   padding: 0 15px;
-  color: white;
-  background: #080d16;
-  border: 1px solid #ffffff18;
+  border: 1px solid var(--border);
   border-radius: 12px;
   outline: none;
-  transition: 0.3s;
+  background: #080d16;
+  color: white;
+  font-size: 13px;
+  transition: .3s;
 }
 
-.input-group input:focus {
-  border-color: var(--blue-light);
+.input-group input:focus,
+.input-group select:focus {
+  border-color: var(--blue2);
   box-shadow: 0 0 0 3px #1261c925;
 }
 
+.input-group input::placeholder {
+  color: #718096;
+}
+
+/* BUTTONS */
+
 .primary-btn {
   width: 100%;
-  min-height: 53px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--blue), #08489f);
+  min-height: 54px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, var(--blue2), #08489f);
   color: white;
-  font-size: 14px;
   font-weight: 800;
-  transition: 0.3s;
+  font-size: 14px;
+  transition: .3s;
 }
 
 .primary-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px #1261c955;
+  box-shadow: 0 10px 25px #1261c955;
 }
 
 .gold-text {
   color: var(--gold);
+  text-decoration: none;
+  font-weight: 700;
 }
 
-@keyframes appear {
+/* MAIN APP */
+
+#mainApp {
+  min-height: 100vh;
+  padding-bottom: 95px;
+  background:
+    radial-gradient(circle at top right, #1261c91c, transparent 30%),
+    var(--black);
+}
+
+/* HEADER */
+
+.app-header {
+  height: 82px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #0c111b;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(15px);
+}
+
+.app-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.small-logo {
+  width: 45px;
+  height: 45px;
+  margin: 0;
+  border-radius: 13px;
+  font-size: 16px;
+}
+
+.app-brand h2 {
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.app-brand small {
+  display: block;
+  margin-top: 5px;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.profile-button {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  background: var(--surface2);
+  color: white;
+  font-size: 20px;
+  border: 1px solid var(--border);
+}
+
+/* DASHBOARD */
+
+.dashboard-content {
+  width: 100%;
+  max-width: 1150px;
+  margin: auto;
+  padding: 30px 6%;
+}
+
+.welcome-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.muted-text {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.welcome-section h2 {
+  margin-top: 6px;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.status-badge {
+  padding: 8px 12px;
+  border-radius: 30px;
+  background: #123d2c;
+  color: #50d99b;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+/* BALANCE CARD */
+
+.balance-card {
+  padding: 27px;
+  min-height: 205px;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 90% 10%, #ffffff30, transparent 35%),
+    linear-gradient(120deg, #1261c9, #092d65);
+  border: 1px solid #ffffff20;
+  box-shadow: 0 15px 40px #1261c930;
+  position: relative;
+  overflow: hidden;
+  animation: slideUp .7s ease;
+}
+
+.balance-card::after {
+  content: "";
+  width: 180px;
+  height: 180px;
+  position: absolute;
+  right: -65px;
+  bottom: -110px;
+  border: 25px solid #ffffff12;
+  border-radius: 50%;
+}
+
+.balance-top,
+.balance-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.balance-top {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #dceaff;
+}
+
+.balance-card h1 {
+  margin: 25px 0 8px;
+  font-size: clamp(25px, 5vw, 36px);
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.balance-card > p {
+  color: #dceaff;
+  font-size: 11px;
+}
+
+.balance-footer {
+  margin-top: 27px;
+  padding-top: 15px;
+  border-top: 1px solid #ffffff30;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #dceaff;
+}
+
+/* STATISTICS */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin: 25px 0 35px;
+}
+
+.stat-card {
+  padding: 20px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  transition: .3s;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--blue);
+}
+
+.stat-icon {
+  font-size: 22px;
+}
+
+.stat-card p {
+  margin: 13px 0 9px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.stat-card h3 {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--gold);
+  overflow-wrap: anywhere;
+}
+
+/* SERVICES */
+
+.services-section,
+.transactions-section {
+  margin-top: 30px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.section-heading h3 {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.section-heading > span {
+  font-size: 11px;
+  color: var(--gold);
+  cursor: pointer;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 13px;
+}
+
+.service-item {
+  min-height: 110px;
+  background: var(--surface);
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  transition: .3s;
+}
+
+.service-item:hover {
+  background: var(--surface2);
+  border-color: var(--gold);
+  transform: translateY(-4px);
+}
+
+.service-item span {
+  font-size: 25px;
+}
+
+.service-item p {
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* TRANSACTIONS */
+
+.transactions-section {
+  padding: 23px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+
+#recentTransactions {
+  padding: 20px 0;
+  text-align: center;
+  font-size: 12px;
+}
+
+/* BOTTOM NAVIGATION */
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  min-height: 75px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: #101722f5;
+  border-top: 1px solid var(--border);
+  backdrop-filter: blur(20px);
+  z-index: 50;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  min-width: 60px;
+  background: transparent;
+  color: #8995a7;
+  transition: .3s;
+}
+
+.nav-item span {
+  font-size: 22px;
+}
+
+.nav-item small {
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.nav-item.active {
+  color: var(--gold);
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
   from {
     opacity: 0;
     transform: translateY(20px);
@@ -168,12 +507,56 @@ button {
   }
 }
 
-@media (max-width: 480px) {
+/* RESPONSIVE DESIGN */
+
+@media(max-width: 850px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media(max-width: 480px) {
+  .app-header {
+    padding: 0 18px;
+  }
+
+  .dashboard-content {
+    padding: 23px 17px;
+  }
+
   .auth-box {
     padding: 28px 20px;
   }
 
-  .brand h1 {
-    font-size: 21px;
+  .welcome-section h2 {
+    font-size: 20px;
+  }
+
+  .balance-card {
+    padding: 22px;
+  }
+
+  .stat-card {
+    padding: 16px 12px;
+  }
+
+  .stat-card h3 {
+    font-size: 13px;
+  }
+
+  .services-grid {
+    gap: 9px;
+  }
+
+  .service-item {
+    min-height: 100px;
+  }
+
+  .transactions-section {
+    padding: 18px;
   }
 }
