@@ -1,299 +1,89 @@
-
 <!DOCTYPE html>
-<html lang="sw">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080b12">
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Welcome to Firebase Hosting</title>
 
-<title>THE LINK UP GROUP</title>
+    <!-- update the version number as needed -->
+    <script defer src="/__/firebase/13.5.0/firebase-app-compat.js"></script>
+    <!-- include only the Firebase features as you need -->
+    <script defer src="/__/firebase/13.5.0/firebase-auth-compat.js"></script>
+    <script defer src="/__/firebase/13.5.0/firebase-database-compat.js"></script>
+    <script defer src="/__/firebase/13.5.0/firebase-firestore-compat.js"></script>
+    <script defer src="/__/firebase/13.5.0/firebase-functions-compat.js"></script>
+    <script defer src="/__/firebase/13.5.0/firebase-messaging-compat.js"></script>
+    <script defer src="/__/firebase/13.5.0/firebase-storage-compat.js"></script>
+    <script defer src="/__/firebase/13.5.0/firebase-analytics-compat.js"></script>
+    <script defer src="/__/firebase/13.5.0/firebase-remote-config-compat.js"></script>
+    <script defer src="/__/firebase/13.5.0/firebase-performance-compat.js"></script>
+    <!-- 
+      initialize the SDK after all desired features are loaded, set useEmulator to false
+      to avoid connecting the SDK to running emulators.
+    -->
+    <script defer src="/__/firebase/init.js?useEmulator=true"></script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="style.css">
-</head>
-
-<body>
-
-<!-- LOGIN SCREEN -->
-<section class="auth-container" id="loginScreen">
-
-  <div class="auth-box">
-
-    <header class="brand">
-      <div class="brand-logo">LUG</div>
-      <h1>THE LINK UP <span>GROUP</span></h1>
-      <p>Unity • Transparency • Development</p>
-    </header>
-
-    <h2 class="auth-title">Welcome Back!</h2>
-    <p class="auth-subtitle">Ingia kwenye akaunti yako ya LUG</p>
-
-    <form id="loginForm">
-
-      <div class="input-group">
-        <label>MEMBER ID</label>
-        <input type="text" id="memberID" placeholder="Ingiza Member ID" required>
-      </div>
-
-      <div class="input-group">
-        <label>PASSWORD</label>
-        <input type="password" id="loginPassword" placeholder="Ingiza password" required>
-      </div>
-
-      <button type="submit" class="primary-btn">
-        LOGIN →
-      </button>
-
-    </form>
-
-    <p style="text-align:center;margin-top:22px;font-size:13px;color:#9ba8ba">
-      Huna akaunti?
-      <a href="#" id="showRegister" class="gold-text">Jisajili hapa</a>
-    </p>
-
-  </div>
-</section>
-
-
-<!-- REGISTRATION SCREEN -->
-<section class="auth-container" id="registerScreen" style="display:none">
-
-  <div class="auth-box">
-
-    <header class="brand">
-      <div class="brand-logo">LUG</div>
-      <h1>THE LINK UP <span>GROUP</span></h1>
-      <p>New Member Registration</p>
-    </header>
-
-    <h2 class="auth-title">Create Account</h2>
-    <p class="auth-subtitle">Jaza taarifa zako kwa usahihi</p>
-
-    <form id="registerForm">
-
-      <div class="input-group">
-        <label>FULL NAME</label>
-        <input type="text" id="regName" placeholder="Majina yako kamili" required>
-      </div>
-
-      <div class="input-group">
-        <label>PHONE NUMBER</label>
-        <input type="tel" id="regPhone" placeholder="07XXXXXXXX" required>
-      </div>
-
-      <div class="input-group">
-        <label>EMAIL ADDRESS</label>
-        <input type="email" id="regEmail" placeholder="Email yako" required>
-      </div>
-
-      <div class="input-group">
-        <label>GENDER</label>
-        <select id="regGender" required>
-          <option value="">Chagua jinsia</option>
-          <option value="Male">Me</option>
-          <option value="Female">Ke</option>
-        </select>
-      </div>
-
-      <div class="input-group">
-        <label>PASSWORD</label>
-        <input type="password" id="regPassword" placeholder="Tengeneza password" required>
-      </div>
-
-      <button type="submit" class="primary-btn">
-        SUBMIT REGISTRATION →
-      </button>
-
-    </form>
-
-    <p style="text-align:center;margin-top:22px;font-size:13px;color:#9ba8ba">
-      Una akaunti?
-      <a href="#" id="showLogin" class="gold-text">Login hapa</a>
-    </p>
-
-  </div>
-</section>
-
-
-<!-- MAIN APPLICATION -->
-<div id="mainApp" style="display:none">
-
-  <!-- TOP HEADER -->
-  <header class="app-header">
-
-    <div class="app-brand">
-      <div class="brand-logo small-logo">LUG</div>
-      <div>
-        <h2>THE LINK UP <span class="gold-text">GROUP</span></h2>
-        <small>Member Portal</small>
-      </div>
+    <style media="screen">
+      body { background: #ECEFF1; color: rgba(0,0,0,0.87); font-family: Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 0; }
+      #message { background: white; max-width: 360px; margin: 100px auto 16px; padding: 32px 24px; border-radius: 3px; }
+      #message h2 { color: #ffa100; font-weight: bold; font-size: 16px; margin: 0 0 8px; }
+      #message h1 { font-size: 22px; font-weight: 300; color: rgba(0,0,0,0.6); margin: 0 0 16px;}
+      #message p { line-height: 140%; margin: 16px 0 24px; font-size: 14px; }
+      #message a { display: block; text-align: center; background: #039be5; text-transform: uppercase; text-decoration: none; color: white; padding: 16px; border-radius: 4px; }
+      #message, #message a { box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24); }
+      #load { color: rgba(0,0,0,0.4); text-align: center; font-size: 13px; }
+      @media (max-width: 600px) {
+        body, #message { margin-top: 0; background: white; box-shadow: none; }
+        body { border-top: 16px solid #ffa100; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="message">
+      <h2>Welcome</h2>
+      <h1>Firebase Hosting Setup Complete</h1>
+      <p>You're seeing this because you've successfully setup Firebase Hosting. Now it's time to go build something extraordinary!</p>
+      <a target="_blank" href="https://firebase.google.com/docs/hosting/">Open Hosting Documentation</a>
     </div>
+    <p id="load">Firebase SDK Loading&hellip;</p>
 
-    <button class="profile-button" id="profileButton">
-      <span>👤</span>
-    </button>
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const loadEl = document.querySelector('#load');
+        // // 🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥
+        // // The Firebase SDK is initialized and available here!
+        //
+        // firebase.auth().onAuthStateChanged(user => { });
+        // firebase.database().ref('/path/to/ref').on('value', snapshot => { });
+        // firebase.firestore().doc('/foo/bar').get().then(() => { });
+        // firebase.functions().httpsCallable('yourFunction')().then(() => { });
+        // firebase.messaging().requestPermission().then(() => { });
+        // firebase.storage().ref('/path/to/ref').getDownloadURL().then(() => { });
+        // firebase.analytics(); // call to activate
+        // firebase.analytics().logEvent('tutorial_completed');
+        // firebase.performance(); // call to activate
+        //
+        // // 🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥
 
-  </header>
-
-
-  <!-- MAIN CONTENT -->
-  <main class="dashboard-content">
-
-    <div class="welcome-section">
-      <div>
-        <p class="muted-text">Karibu tena,</p>
-        <h2 id="welcomeName">Member</h2>
-      </div>
-      <span class="status-badge">● ACTIVE</span>
-    </div>
-
-
-    <!-- BALANCE CARD -->
-    <section class="balance-card">
-
-      <div class="balance-top">
-        <span>GROUP ACCOUNT BALANCE</span>
-        <span>◉</span>
-      </div>
-
-      <h1 id="groupBalance">TZS 0.00</h1>
-
-      <p>Fedha halisi za kikundi</p>
-
-      <div class="balance-footer">
-        <span>THE LINK UP GROUP</span>
-        <span>SECURE ACCOUNT</span>
-      </div>
-
-    </section>
-
-
-    <!-- FINANCIAL STATISTICS -->
-    <section class="stats-grid">
-
-      <div class="stat-card">
-        <span class="stat-icon">💰</span>
-        <p>Total Shares</p>
-        <h3 id="totalShares">TZS 0.00</h3>
-      </div>
-
-      <div class="stat-card">
-        <span class="stat-icon">📥</span>
-        <p>Total Contributions</p>
-        <h3 id="totalContributions">TZS 0.00</h3>
-      </div>
-
-      <div class="stat-card">
-        <span class="stat-icon">📤</span>
-        <p>Total Expenses</p>
-        <h3 id="totalExpenses">TZS 0.00</h3>
-      </div>
-
-      <div class="stat-card">
-        <span class="stat-icon">👥</span>
-        <p>Members</p>
-        <h3 id="totalMembers">0</h3>
-      </div>
-
-    </section>
-
-
-    <!-- QUICK SERVICES -->
-    <section class="services-section">
-
-      <div class="section-heading">
-        <h3>Financial Services</h3>
-        <span>View all</span>
-      </div>
-
-      <div class="services-grid">
-
-        <button class="service-item">
-          <span>💳</span>
-          <p>Contributions</p>
-        </button>
-
-        <button class="service-item">
-          <span>💰</span>
-          <p>My Shares</p>
-        </button>
-
-        <button class="service-item">
-          <span>🤝</span>
-          <p>Loans</p>
-        </button>
-
-        <button class="service-item">
-          <span>📊</span>
-          <p>Reports</p>
-        </button>
-
-        <button class="service-item">
-          <span>👥</span>
-          <p>Members</p>
-        </button>
-
-        <button class="service-item">
-          <span>📜</span>
-          <p>Transactions</p>
-        </button>
-
-      </div>
-
-    </section>
-
-
-    <!-- RECENT TRANSACTIONS -->
-    <section class="transactions-section">
-
-      <div class="section-heading">
-        <h3>Recent Transactions</h3>
-        <span>See all</span>
-      </div>
-
-      <div id="recentTransactions">
-        <p class="muted-text">Hakuna miamala ya kuonyesha kwa sasa.</p>
-      </div>
-
-    </section>
-
-  </main>
-
-
-  <!-- BOTTOM NAVIGATION -->
-  <nav class="bottom-nav">
-
-    <button class="nav-item active">
-      <span>⌂</span>
-      <small>Home</small>
-    </button>
-
-    <button class="nav-item">
-      <span>💳</span>
-      <small>Finance</small>
-    </button>
-
-    <button class="nav-item">
-      <span>📊</span>
-      <small>Reports</small>
-    </button>
-
-    <button class="nav-item">
-      <span>👤</span>
-      <small>Profile</small>
-    </button>
-
-  </nav>
-
-</div>
-
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-
-<script src="app.js"></script>
-
-</body>
+        try {
+          let app = firebase.app();
+          let features = [
+            'auth', 
+            'database', 
+            'firestore',
+            'functions',
+            'messaging', 
+            'storage', 
+            'analytics', 
+            'remoteConfig',
+            'performance',
+          ].filter(feature => typeof app[feature] === 'function');
+          loadEl.textContent = `Firebase SDK loaded with ${features.join(', ')}`;
+        } catch (e) {
+          console.error(e);
+          loadEl.textContent = 'Error loading the Firebase SDK, check the console.';
+        }
+      });
+    </script>
+  </body>
 </html>
